@@ -1591,7 +1591,6 @@ body:not([data-ui-style="ios"]):not([data-ui-style="tvos"]) .lyrics-pill > .ios-
 
 .lyrics-line-pronunciation,
 .lyrics-wrapped-pron {
-  text-align: inherit;
   unicode-bidi: isolate;
 }
 
