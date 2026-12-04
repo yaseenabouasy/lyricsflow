@@ -5,7 +5,7 @@
 // A plain clang++ invocation rather than a package manager's toolchain: the
 // helper is one Objective-C++ file plus four system frameworks, and adding
 // node-gyp for that would be a build system in search of a job. The binary is
-// stale-checked against its sources, so `npm start` only pays for a compile
+// stale-checked against its sources, so `pnpm start` only pays for a compile
 // when the capture code actually changed.
 
 const { spawnSync } = require('node:child_process');

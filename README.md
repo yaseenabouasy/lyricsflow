@@ -44,29 +44,29 @@ website/      Project website deployed via GitHub Pages
 ## Development
 
 ```bash
-npm install
-npm start
+pnpm install
+pnpm start
 ```
 
 ### Build
 
 ```bash
-npm run build:loudness       # macOS CoreAudio tap helper
-npm run build:loudness:win   # Windows WASAPI helper
-npm run dist:mac             # Package macOS (.zip + latest-mac.yml)
-npm run dist:win             # Package Windows (.exe + latest.yml)
-npm run dist:linux           # Package Linux (.AppImage + latest-linux.yml)
+pnpm run build:loudness       # macOS CoreAudio tap helper
+pnpm run build:loudness:win   # Windows WASAPI helper
+pnpm run dist:mac             # Package macOS (.zip + latest-mac.yml)
+pnpm run dist:win             # Package Windows (.exe + latest.yml)
+pnpm run dist:linux           # Package Linux (.AppImage + latest-linux.yml)
 ```
 
 ### Tests
 
 ```bash
-npm run test:lyrics-layout
-npm run test:lyrics-compositing
-npm run test:playback
-npm run test:ios
-npm run test:loudness
-npm run test:updates
+pnpm run test:lyrics-layout
+pnpm run test:lyrics-compositing
+pnpm run test:playback
+pnpm run test:ios
+pnpm run test:loudness
+pnpm run test:updates
 ```
 
 ## Lyrics Providers & Credits

@@ -40,7 +40,7 @@ const kPublishMs = 33;
 // setting: the analyzer's own 0..1 energies reach the backdrop untouched and
 // the Pulse amount slider scales them from there. Tunable without a rebuild
 // because "how hard should a kick move the window" is a taste question, not one
-// measurement can answer: YOURLYRICS_PULSE_GAIN=0.4 npm start.
+// measurement can answer: YOURLYRICS_PULSE_GAIN=0.4 pnpm start.
 const kDefaultPulseGain = 0.25;
 
 function readPulseGain() {
@@ -300,7 +300,7 @@ function startChild() {
     if (!warnedMissingBinary) {
       warnedMissingBinary = true;
       const hint =
-        process.platform === 'win32' ? 'npm run build:loudness:win' : 'npm run build:loudness';
+        process.platform === 'win32' ? 'pnpm run build:loudness:win' : 'pnpm run build:loudness';
       console.error(`[loudness] Helper is missing; run \`${hint}\``);
     }
     return;

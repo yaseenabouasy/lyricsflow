@@ -454,7 +454,7 @@ export class Backdrop {
   }
 
   resize() {
-    const dpr = this.options.dpr ?? Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = this.options.dpr ?? Math.min(window.devicePixelRatio || 1, 1);
     const w = this.canvas.clientWidth || window.innerWidth;
     const h = this.canvas.clientHeight || window.innerHeight;
     this.canvas.width = Math.max(1, Math.floor(w * dpr));
@@ -466,7 +466,9 @@ export class Backdrop {
     this._running = true;
     const tick = (now) => {
       if (!this._running) return;
-      this._render(now);
+      if (typeof document === 'undefined' || !document.hidden) {
+        this._render(now);
+      }
       this._raf = requestAnimationFrame(tick);
     };
     this._raf = requestAnimationFrame(tick);

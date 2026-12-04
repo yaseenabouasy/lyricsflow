@@ -74,7 +74,7 @@ jobs:
           - name: macOS arm64
             os: macos-15
             arch: arm64
-            build: npm run dist:mac
+            build: pnpm run dist:mac
             artifact: macos-arm64
             executable: dist/mac-arm64/yourLyrics.app/Contents/MacOS/yourLyrics
             electron_cache: ~/Library/Caches/electron
@@ -82,7 +82,7 @@ jobs:
           - name: macOS x64
             os: macos-15-intel
             arch: x64
-            build: npm run dist:mac:x64
+            build: pnpm run dist:mac:x64
             artifact: macos-x64
             executable: dist/mac/yourLyrics.app/Contents/MacOS/yourLyrics
             electron_cache: ~/Library/Caches/electron
@@ -90,7 +90,7 @@ jobs:
           - name: Windows
             os: windows-latest
             arch: x64
-            build: npm run dist:win
+            build: pnpm run dist:win
             artifact: windows
             executable: dist/win-unpacked/yourLyrics.exe
             electron_cache: ~/AppData/Local/electron/Cache
@@ -98,7 +98,7 @@ jobs:
           - name: Linux
             os: ubuntu-latest
             arch: x64
-            build: npm run dist:linux
+            build: pnpm run dist:linux
             artifact: linux
             executable: dist/linux-unpacked/yourlyrics
             electron_cache: ~/.cache/electron
@@ -107,11 +107,16 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v7
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
 
       - name: Cache Electron downloads
         uses: actions/cache@v6
@@ -119,12 +124,12 @@ jobs:
           path: |
             ${{ matrix.electron_cache }}
             ${{ matrix.builder_cache }}
-          key: ${{ runner.os }}-${{ matrix.arch }}-electron-${{ hashFiles('package-lock.json') }}
+          key: ${{ runner.os }}-${{ matrix.arch }}-electron-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-${{ matrix.arch }}-electron-
 
       - name: Install dependencies
-        run: npm ci --prefer-offline --no-audit --no-fund
+        run: pnpm install --frozen-lockfile
 
       # Bytecode must be produced by the same architecture of Electron that
       # loads it. Packaging a different runtime cannot convert the bytecode.
@@ -136,7 +141,7 @@ jobs:
           node -e "require('node:assert/strict').equal(process.arch, process.env.TARGET_ARCH, 'Build runner must match the packaged architecture')"
 
       - name: Test packaged startup checks
-        run: npm run test:packaged-startup
+        run: pnpm run test:packaged-startup
 
       - name: Validate Windows media helper
         if: runner.os == 'Windows'
@@ -185,7 +190,7 @@ jobs:
         shell: bash
         run: |
           VERSION="${TAG#v}"
-          npm version "$VERSION" --no-git-tag-version --allow-same-version
+          pnpm version "$VERSION" --no-git-tag-version --allow-same-version
 
       - name: Build
         shell: bash
@@ -241,9 +246,9 @@ jobs:
           YOURLYRICS_SMOKE_SOFTWARE_GL: ${{ runner.os == 'Linux' && '1' || '0' }}
         run: |
           if [ "$RUNNER_OS" = "Linux" ]; then
-            xvfb-run -a npm run test:packaged -- "$PACKAGED_EXECUTABLE" "$TARGET_ARCH"
+            xvfb-run -a pnpm run test:packaged -- "$PACKAGED_EXECUTABLE" "$TARGET_ARCH"
           else
-            npm run test:packaged -- "$PACKAGED_EXECUTABLE" "$TARGET_ARCH"
+            pnpm run test:packaged -- "$PACKAGED_EXECUTABLE" "$TARGET_ARCH"
           fi
 
       # Both Mac jobs produce latest-mac.yml. Concurrent --clobber uploads can

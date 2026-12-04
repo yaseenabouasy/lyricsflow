@@ -1378,6 +1378,10 @@ body.is-lyrics-hidden .lyrics {
   filter: blur(var(--line-blur, 0px));
 }
 
+.lyrics-line[dir="rtl"] {
+  line-height: 1.28;
+}
+
 /* The hover plate is outside each row's blur and opacity group. Its padded
    paint box does not participate in text layout or intercept a lyric click. */
 .lyrics-line-hover {

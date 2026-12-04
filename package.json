@@ -34,7 +34,7 @@
     "test:updates": "node tests/test-update-version.cjs",
     "test:packaged": "node scripts/smoke-packaged.cjs",
     "test:packaged-startup": "node --test tests/test-packaged-startup.cjs",
-    "dist": "npm run dist:mac",
+    "dist": "pnpm run dist:mac",
     "dist:mac": "node scripts/build-loudness.js --universal && electron-builder --mac --arm64 --publish never",
     "dist:mac:x64": "node scripts/build-loudness.js --universal && electron-builder --mac --x64 --publish never",
     "dist:win": "node scripts/build-windows-loudness.js && electron-builder --win --x64 --publish never",

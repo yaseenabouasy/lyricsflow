@@ -85,7 +85,7 @@ module.exports = { checkPackaged };
 if (require.main === module) {
   const [executable, arch] = process.argv.slice(2);
   if (!executable) {
-    console.error('Usage: npm run test:packaged -- <packaged executable> [architecture]');
+    console.error('Usage: pnpm run test:packaged -- <packaged executable> [architecture]');
     process.exitCode = 1;
   } else {
     checkPackaged(executable, arch).then(report => {
